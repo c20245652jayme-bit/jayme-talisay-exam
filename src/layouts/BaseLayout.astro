@@ -29,6 +29,7 @@ const {
     <title>{title}</title>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="site-header">
       <a class="brand" href="/" aria-label="Minuluan home">
         <span>MINULUAN</span>
@@ -58,8 +59,9 @@ const {
     --deep-bronze: #593a2e;
     --bronze-ink: #3a281f;
     --sunset-coral: #e9785b;
-    --coral-light: #f39a7d;
+    --coral-light: #ffad8b;
     --muted-brown: #755c4b;
+    --accent-text: #593a2e;
     color-scheme: light;
     color: var(--bronze-ink);
     background: var(--sand-light);
@@ -73,11 +75,23 @@ const {
     --sunset-coral: #f28b70;
     --coral-light: #ffad8b;
     --muted-brown: #dec6ac;
+    --accent-text: #ffad8b;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; }
+  .scroll-progress {
+    position: fixed;
+    z-index: 1000;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 4px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: var(--sunset-coral);
+    pointer-events: none;
+  }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
   .site-header {
@@ -181,8 +195,8 @@ const {
   .bg-\[\#b58b52\] { background: var(--sunset-coral); }
   .text-white { color: white; }
   .text-\[\#d5b47e\] { color: var(--coral-light); }
-  .text-\[\#b58b52\] { color: var(--deep-bronze); }
-  .text-\[\#252525\] { color: var(--bronze-ink); }
+  .text-\[\#b58b52\] { color: var(--accent-text); }
+  .text-\[\#252525\] { color: #252525; }
   .text-white\/70 { color: rgba(255,255,255,.7); }
   .text-white\/75 { color: rgba(255,255,255,.75); }
   .text-white\/80 { color: rgba(255,255,255,.8); }
@@ -213,7 +227,7 @@ const {
   .hover\:underline:hover { text-decoration: underline; }
   .hover\:bg-white:hover { background: var(--sand-light); }
   .hover\:bg-\[\#d5b47e\]:hover { background: var(--coral-light); }
-  .hover\:text-\[\#263d32\]:hover { color: var(--deep-bronze); }
+  .hover\:text-\[\#263d32\]:hover { color: var(--bronze-ink); }
   .md\:grid-cols-2 { }
   @media (min-width: 768px) {
     .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -229,13 +243,14 @@ const {
     .site-header nav { flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
     .theme-toggle { padding: .45rem .7rem; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scroll-progress { display: none; }
+  }
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
+  import '../scripts/animations.js';
 
   const root = document.documentElement;
   const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
@@ -261,35 +276,4 @@ const {
     }
   });
 
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const heroTargets = gsap.utils.toArray<HTMLElement>(
-      '.hero-label, .hero-title, .hero-description, .hero .mt-10',
-    );
-    if (heroTargets.length > 0) {
-      gsap.from(heroTargets, {
-        autoAlpha: 0,
-        y: 22,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: 'power2.out',
-      });
-    }
-
-    const revealTargets = gsap.utils.toArray<HTMLElement>(
-      '.reveal, .landmark-card, .festival-card',
-    );
-    revealTargets.forEach((element) => {
-      gsap.from(element, {
-        autoAlpha: 0,
-        y: 28,
-        duration: 0.7,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: element,
-          start: 'top 88%',
-          once: true,
-        },
-      });
-    });
-  }
 </script>

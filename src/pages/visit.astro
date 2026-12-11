@@ -79,7 +79,7 @@ import Section from '../components/Section.astro';
     box-shadow: 0 12px 28px rgba(89, 58, 46, .14);
   }
   .tip-number {
-    color: var(--sunset-coral);
+    color: var(--accent-text);
     font-size: .8rem;
     font-weight: 800;
     letter-spacing: .2em;
@@ -99,11 +99,14 @@ import Section from '../components/Section.astro';
   .contact-link {
     display: inline-block;
     margin-top: .75rem;
-    color: var(--deep-bronze);
+    color: var(--accent-text);
     font-weight: 800;
   }
-  .tip-card a:hover,
-  .contact-link:hover { color: var(--sunset-coral); }
+  .tip-card a:hover {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+  .contact-link:hover { text-decoration: underline; }
   .visit-note {
     padding: 4rem 1.5rem;
     background: var(--warm-sand);
@@ -116,7 +119,7 @@ import Section from '../components/Section.astro';
   }
   .eyebrow {
     margin: 0 0 .75rem;
-    color: var(--sunset-coral);
+    color: var(--accent-text);
     font-size: .75rem;
     font-weight: 800;
     letter-spacing: .25em;

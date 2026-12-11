@@ -15,7 +15,9 @@ import PageHeader from '../components/PageHeader.astro';
   />
   <section class="contact-section">
     <div class="container-main">
-      <ContactForm />
+      <ContactForm
+        enabled={Boolean(import.meta.env.RESEND_API_KEY && import.meta.env.CONTACT_TO_EMAIL)}
+      />
     </div>
   </section>
 </BaseLayout>
