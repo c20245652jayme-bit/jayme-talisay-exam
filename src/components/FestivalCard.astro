@@ -1,0 +1,56 @@
+---
+const { festival } = Astro.props;
+---
+
+<article class="festival-card reveal">
+  <img src={festival.image} alt={`${festival.name} celebration`} loading="lazy" />
+  <div class="card-content">
+    <p class="category">{festival.category}</p>
+    <h2>{festival.name}</h2>
+    <p class="description">{festival.description}</p>
+    {festival.date && <p class="date">When: {festival.date}</p>}
+    {festival.location && <p class="location">{festival.location}</p>}
+  </div>
+</article>
+
+<style>
+  .festival-card {
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--sand-light);
+    box-shadow: 0 12px 28px rgba(89, 58, 46, .14);
+  }
+  img {
+    width: 100%;
+    height: 18rem;
+    object-fit: cover;
+  }
+  .card-content { padding: 1.75rem; }
+  .category {
+    margin: 0;
+    color: var(--deep-bronze);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: .75rem 0 0;
+    color: var(--bronze-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+  }
+  .description {
+    margin: .75rem 0 0;
+    color: var(--muted-brown);
+    line-height: 1.8;
+  }
+  .date,
+  .location {
+    margin: 1rem 0 0;
+    color: var(--deep-bronze);
+    font-size: .9rem;
+    font-weight: 700;
+  }
+  .location { margin-top: .35rem; }
+</style>

@@ -1,0 +1,84 @@
+<form class="contact-form" data-contact-form>
+  <label>
+    Your name
+    <input name="name" autocomplete="name" required />
+  </label>
+  <label>
+    Email address
+    <input name="email" type="email" autocomplete="email" required />
+  </label>
+  <label>
+    Message
+    <textarea name="message" rows="5" required></textarea>
+  </label>
+  <button type="submit">Send message</button>
+  <p class="form-note">
+   
+  </p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<style>
+  .contact-form {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 42rem;
+    padding: 2rem;
+    border-radius: 1rem;
+    background: var(--sand-light);
+    box-shadow: 0 12px 28px rgba(89, 58, 46, .14);
+  }
+  label {
+    display: grid;
+    gap: .5rem;
+    color: var(--bronze-ink);
+    font-weight: 700;
+  }
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--muted-brown);
+    border-radius: .5rem;
+    padding: .8rem 1rem;
+    background: var(--sand-light);
+    color: var(--bronze-ink);
+    font: inherit;
+  }
+  input:focus,
+  textarea:focus {
+    outline: 2px solid var(--sunset-coral);
+    outline-offset: 2px;
+  }
+  textarea { resize: vertical; }
+  button {
+    justify-self: start;
+    border: 0;
+    border-radius: 9999px;
+    padding: .85rem 1.5rem;
+    background: var(--sunset-coral);
+    color: #3a281f;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .form-note,
+  .form-status {
+    margin: 0;
+    color: var(--muted-brown);
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+  .form-status:empty { display: none; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const status = form.querySelector<HTMLElement>('[role="status"]');
+    if (status) {
+      status.textContent =
+        'Your message was not sent because message delivery is not configured yet.';
+    }
+  });
+</script>

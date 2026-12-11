@@ -12,6 +12,20 @@ const {
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+        document.documentElement.dataset.theme =
+          savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : preferredTheme;
+      } catch (error) {
+        console.warn('Could not read the saved theme preference.', error);
+        document.documentElement.dataset.theme =
+          window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+    </script>
     <title>{title}</title>
   </head>
   <body>
@@ -25,6 +39,10 @@ const {
         <a href="/landmarks">Landmarks</a>
         <a href="/festivals">Festivals</a>
         <a href="/visit">Visit</a>
+        <a href="/contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          Dark mode
+        </button>
       </nav>
     </header>
     <main>
@@ -35,9 +53,27 @@ const {
 
 <style is:global>
   :root {
-    color: #26342c;
-    background: #f8f5ef;
+    --warm-sand: #f2dfbd;
+    --sand-light: #fbf4e8;
+    --deep-bronze: #593a2e;
+    --bronze-ink: #3a281f;
+    --sunset-coral: #e9785b;
+    --coral-light: #f39a7d;
+    --muted-brown: #755c4b;
+    color-scheme: light;
+    color: var(--bronze-ink);
+    background: var(--sand-light);
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --warm-sand: #30221a;
+    --sand-light: #211915;
+    --deep-bronze: #3a2821;
+    --bronze-ink: #f8ead4;
+    --sunset-coral: #f28b70;
+    --coral-light: #ffad8b;
+    --muted-brown: #dec6ac;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -55,9 +91,25 @@ const {
     color: white;
   }
   .brand { display: flex; flex-direction: column; font-weight: 800; letter-spacing: .18em; }
-  .brand small { margin-top: .25rem; font-size: .65rem; color: #d5b47e; }
-  .site-header nav { display: flex; gap: 1.5rem; font-size: .9rem; font-weight: 700; }
-  .site-header nav a:hover { color: #d5b47e; }
+  .brand small { margin-top: .25rem; font-size: .65rem; color: var(--coral-light); }
+  .site-header nav { display: flex; align-items: center; gap: 1.5rem; font-size: .9rem; font-weight: 700; }
+  .site-header nav a:hover { color: var(--coral-light); }
+  .theme-toggle {
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 9999px;
+    padding: .55rem .85rem;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .theme-toggle:hover {
+    border-color: var(--coral-light);
+    background: var(--coral-light);
+    color: var(--bronze-ink);
+  }
   .container-main { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
   .font-display { font-family: Georgia, "Times New Roman", serif; }
   .hero { position: relative; }
@@ -120,17 +172,17 @@ const {
   .rounded-2xl { border-radius: 1rem; }
   .rounded-full { border-radius: 9999px; }
   .border { border: 1px solid; }
-  .border-b-2 { border: 0; border-bottom: 2px solid #b58b52; }
+  .border-b-2 { border: 0; border-bottom: 2px solid var(--sunset-coral); }
   .border-white\/70 { border-color: rgba(255,255,255,.7); }
-  .bg-white { background: #fff; }
-  .bg-\[\#e9dfce\] { background: #e9dfce; }
-  .bg-\[\#263d32\] { background: #263d32; }
-  .bg-\[\#26342c\] { background: #26342c; }
-  .bg-\[\#b58b52\] { background: #b58b52; }
+  .bg-white { background: var(--sand-light); }
+  .bg-\[\#e9dfce\] { background: var(--warm-sand); }
+  .bg-\[\#263d32\] { background: var(--deep-bronze); }
+  .bg-\[\#26342c\] { background: var(--deep-bronze); }
+  .bg-\[\#b58b52\] { background: var(--sunset-coral); }
   .text-white { color: white; }
-  .text-\[\#d5b47e\] { color: #d5b47e; }
-  .text-\[\#b58b52\] { color: #b58b52; }
-  .text-\[\#252525\] { color: #252525; }
+  .text-\[\#d5b47e\] { color: var(--coral-light); }
+  .text-\[\#b58b52\] { color: var(--deep-bronze); }
+  .text-\[\#252525\] { color: var(--bronze-ink); }
   .text-white\/70 { color: rgba(255,255,255,.7); }
   .text-white\/75 { color: rgba(255,255,255,.75); }
   .text-white\/80 { color: rgba(255,255,255,.8); }
@@ -155,13 +207,13 @@ const {
   .inline-block { display: inline-block; }
   .opacity-70 { opacity: .7; }
   .opacity-75 { opacity: .75; }
-  .shadow-lg { box-shadow: 0 12px 28px rgba(38,61,50,.16); }
-  .shadow-xl { box-shadow: 0 18px 38px rgba(38,61,50,.22); }
+  .shadow-lg { box-shadow: 0 12px 28px rgba(89,58,46,.16); }
+  .shadow-xl { box-shadow: 0 18px 38px rgba(89,58,46,.22); }
   .transition { transition: .2s ease; }
   .hover\:underline:hover { text-decoration: underline; }
-  .hover\:bg-white:hover { background: white; }
-  .hover\:bg-\[\#d5b47e\]:hover { background: #d5b47e; }
-  .hover\:text-\[\#263d32\]:hover { color: #263d32; }
+  .hover\:bg-white:hover { background: var(--sand-light); }
+  .hover\:bg-\[\#d5b47e\]:hover { background: var(--coral-light); }
+  .hover\:text-\[\#263d32\]:hover { color: var(--deep-bronze); }
   .md\:grid-cols-2 { }
   @media (min-width: 768px) {
     .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -172,4 +224,72 @@ const {
     .md\:p-12 { padding: 3rem; }
     .md\:block { display: block; }
   }
+  @media (max-width: 700px) {
+    .site-header { align-items: flex-start; gap: 1rem; }
+    .site-header nav { flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
+    .theme-toggle { padding: .45rem .7rem; }
+  }
 </style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  const syncThemeToggle = () => {
+    const isDark = root.dataset.theme === 'dark';
+    themeToggle?.setAttribute('aria-pressed', String(isDark));
+    themeToggle?.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+    if (themeToggle) {
+      themeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+    }
+  };
+
+  syncThemeToggle();
+
+  themeToggle?.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    syncThemeToggle();
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch (error) {
+      console.warn('Could not save the theme preference.', error);
+    }
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const heroTargets = gsap.utils.toArray<HTMLElement>(
+      '.hero-label, .hero-title, .hero-description, .hero .mt-10',
+    );
+    if (heroTargets.length > 0) {
+      gsap.from(heroTargets, {
+        autoAlpha: 0,
+        y: 22,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'power2.out',
+      });
+    }
+
+    const revealTargets = gsap.utils.toArray<HTMLElement>(
+      '.reveal, .landmark-card, .festival-card',
+    );
+    revealTargets.forEach((element) => {
+      gsap.from(element, {
+        autoAlpha: 0,
+        y: 28,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    });
+  }
+</script>

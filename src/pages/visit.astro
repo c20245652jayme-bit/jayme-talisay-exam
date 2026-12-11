@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+---
+
+<BaseLayout
+  title="Plan Your Visit | Minuluan Heritage Guide"
+  description="Plan a visit to Talisay City, Negros Occidental, and explore its heritage, landmarks, and local celebrations."
+>
+  <PageHeader
+    eyebrow="WELCOME TO TALISAY CITY"
+    title="Plan Your Visit"
+    description="Use this guide to start planning a trip around the heritage, landmarks, and celebrations of Minuluan."
+  />
+
+  <Section
+    eyebrow="MAKE THE MOST OF YOUR TRIP"
+    title="A few helpful planning tips"
+    description="Plan ahead so you can enjoy Talisay City at your own pace."
+  >
+    <div class="tips-grid">
+      <article class="tip-card">
+        <span class="tip-number">01</span>
+        <h3>Choose what to explore</h3>
+        <p>
+          Browse the landmarks page to find places that interest you, from The
+          Ruins and San Nicolas de Tolentino Parish to Campuestohan Highland Resort.
+        </p>
+        <a href="/landmarks">Explore landmarks →</a>
+      </article>
+
+      <article class="tip-card">
+        <span class="tip-number">02</span>
+        <h3>Check local details before you go</h3>
+        <p>
+          Confirm current opening hours, admission, accessibility, and travel
+          arrangements with each destination before setting out.
+        </p>
+      </article>
+
+      <article class="tip-card">
+        <span class="tip-number">03</span>
+        <h3>Look out for local celebrations</h3>
+        <p>
+          Festival dates and event programs can change. Check with local
+          organizers or official city channels for the latest schedule.
+        </p>
+        <a href="/festivals">Explore festivals →</a>
+      </article>
+    </div>
+  </Section>
+
+  <section class="visit-note">
+    <div class="container-main note-content">
+      <div>
+        <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+        <h2>Discover Talisay City</h2>
+        <p>
+          Talisay City is in Negros Occidental, Philippines. Plan your route
+          and confirm local travel information before your visit.
+        </p>
+      </div>
+      <a href="/contact" class="contact-link">Contact us →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+  }
+  .tip-card {
+    padding: 1.75rem;
+    border-radius: 1rem;
+    background: var(--sand-light);
+    box-shadow: 0 12px 28px rgba(89, 58, 46, .14);
+  }
+  .tip-number {
+    color: var(--sunset-coral);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+  }
+  h3 {
+    margin: 1rem 0 0;
+    color: var(--bronze-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+  }
+  .tip-card p,
+  .note-content p:not(.eyebrow) {
+    color: var(--muted-brown);
+    line-height: 1.8;
+  }
+  .tip-card a,
+  .contact-link {
+    display: inline-block;
+    margin-top: .75rem;
+    color: var(--deep-bronze);
+    font-weight: 800;
+  }
+  .tip-card a:hover,
+  .contact-link:hover { color: var(--sunset-coral); }
+  .visit-note {
+    padding: 4rem 1.5rem;
+    background: var(--warm-sand);
+  }
+  .note-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .eyebrow {
+    margin: 0 0 .75rem;
+    color: var(--sunset-coral);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .25em;
+  }
+  h2 {
+    margin: 0;
+    color: var(--bronze-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  .note-content p:not(.eyebrow) { max-width: 42rem; }
+  .contact-link {
+    flex-shrink: 0;
+    border-radius: 9999px;
+    padding: .9rem 1.4rem;
+    background: var(--sunset-coral);
+    color: #3a281f;
+  }
+  .contact-link:hover { color: #3a281f; }
+  @media (max-width: 650px) {
+    .note-content { align-items: flex-start; flex-direction: column; }
+  }
+</style>

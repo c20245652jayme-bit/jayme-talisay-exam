@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { landmarks } from '../data/landmarks.js';
+---
+
+<BaseLayout
+  title="Landmarks | Minuluan Heritage Guide"
+  description="Explore the historic, civic, and community landmarks of Talisay City, Negros Occidental."
+>
+  <PageHeader
+    eyebrow="EXPLORE TALISAY CITY"
+    title="Landmarks of Minuluan"
+    description="Discover the places that preserve the stories, history, and community spirit of Talisay City."
+  />
+  <Section
+    eyebrow="PLACES TO DISCOVER"
+    title="Explore Talisay"
+    description="Historic sites, community spaces, and places to experience the city."
+  >
+    <div class="landmark-grid">
+      {landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .landmark-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 2rem;
+  }
+</style>

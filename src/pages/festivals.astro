@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { festivals } from '../data/festivals.js';
+---
+
+<BaseLayout
+  title="Festivals | Minuluan Heritage Guide"
+  description="Discover cultural festivals and civic celebrations in Talisay City, Negros Occidental."
+>
+  <PageHeader
+    eyebrow="CULTURE & COMMUNITY"
+    title="Festivals of Talisay"
+    description="Explore the celebrations that share the history, traditions, and community spirit of Talisay City."
+  />
+  <Section
+    eyebrow="CELEBRATIONS"
+    title="Experience Minuluan"
+    description="Learn about cultural festivals and community observances in Talisay."
+  >
+    <div class="festival-grid">
+      {festivals.map((festival) => <FestivalCard festival={festival} />)}
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .festival-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 2rem;
+  }
+</style>
