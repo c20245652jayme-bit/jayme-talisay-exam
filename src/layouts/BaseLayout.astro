@@ -1,0 +1,175 @@
+---
+const {
+  title = 'Minuluan',
+  description = '',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Minuluan home">
+        <span>MINULUAN</span>
+        <small>TALISAY CITY</small>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/landmarks">Landmarks</a>
+        <a href="/festivals">Festivals</a>
+        <a href="/visit">Visit</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color: #26342c;
+    background: #f8f5ef;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .site-header {
+    position: absolute;
+    z-index: 20;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem max(1.5rem, calc((100% - 1200px) / 2));
+    color: white;
+  }
+  .brand { display: flex; flex-direction: column; font-weight: 800; letter-spacing: .18em; }
+  .brand small { margin-top: .25rem; font-size: .65rem; color: #d5b47e; }
+  .site-header nav { display: flex; gap: 1.5rem; font-size: .9rem; font-weight: 700; }
+  .site-header nav a:hover { color: #d5b47e; }
+  .container-main { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+  .font-display { font-family: Georgia, "Times New Roman", serif; }
+  .hero { position: relative; }
+  .hero-label { letter-spacing: .32em; }
+  .hero-title { line-height: 1.05; }
+  .hero-description { line-height: 2rem; }
+  .relative { position: relative; }
+  .absolute { position: absolute; }
+  .inset-0 { inset: 0; }
+  .bottom-8 { bottom: 2rem; }
+  .right-8 { right: 2rem; }
+  .z-10 { z-index: 10; }
+  .z-20 { z-index: 20; }
+  .flex { display: flex; }
+  .grid { display: grid; }
+  .hidden { display: none; }
+  .min-h-\[650px\] { min-height: 650px; }
+  .items-center { align-items: center; }
+  .items-end { align-items: flex-end; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .flex-col { flex-direction: column; }
+  .flex-wrap { flex-wrap: wrap; }
+  .gap-4 { gap: 1rem; }
+  .gap-5 { gap: 1.25rem; }
+  .gap-8 { gap: 2rem; }
+  .gap-12 { gap: 3rem; }
+  .overflow-hidden { overflow: hidden; }
+  .object-cover { object-fit: cover; }
+  .h-full { height: 100%; }
+  .w-full { width: 100%; }
+  .h-\[400px\] { height: 400px; }
+  .h-64 { height: 16rem; }
+  .h-72 { height: 18rem; }
+  .max-w-2xl { max-width: 42rem; }
+  .max-w-4xl { max-width: 56rem; }
+  .mx-auto { margin-inline: auto; }
+  .mt-2 { margin-top: .5rem; }
+  .mt-3 { margin-top: .75rem; }
+  .mt-4 { margin-top: 1rem; }
+  .mt-5 { margin-top: 1.25rem; }
+  .mt-6 { margin-top: 1.5rem; }
+  .mt-7 { margin-top: 1.75rem; }
+  .mt-8 { margin-top: 2rem; }
+  .mt-9 { margin-top: 2.25rem; }
+  .mt-10 { margin-top: 2.5rem; }
+  .mb-3 { margin-bottom: .75rem; }
+  .mb-4 { margin-bottom: 1rem; }
+  .mb-6 { margin-bottom: 1.5rem; }
+  .mb-12 { margin-bottom: 3rem; }
+  .p-7 { padding: 1.75rem; }
+  .p-8 { padding: 2rem; }
+  .px-6 { padding-inline: 1.5rem; }
+  .px-8 { padding-inline: 2rem; }
+  .px-9 { padding-inline: 2.25rem; }
+  .py-4 { padding-block: 1rem; }
+  .py-20 { padding-block: 5rem; }
+  .py-24 { padding-block: 6rem; }
+  .pb-2 { padding-bottom: .5rem; }
+  .rounded-2xl { border-radius: 1rem; }
+  .rounded-full { border-radius: 9999px; }
+  .border { border: 1px solid; }
+  .border-b-2 { border: 0; border-bottom: 2px solid #b58b52; }
+  .border-white\/70 { border-color: rgba(255,255,255,.7); }
+  .bg-white { background: #fff; }
+  .bg-\[\#e9dfce\] { background: #e9dfce; }
+  .bg-\[\#263d32\] { background: #263d32; }
+  .bg-\[\#26342c\] { background: #26342c; }
+  .bg-\[\#b58b52\] { background: #b58b52; }
+  .text-white { color: white; }
+  .text-\[\#d5b47e\] { color: #d5b47e; }
+  .text-\[\#b58b52\] { color: #b58b52; }
+  .text-\[\#252525\] { color: #252525; }
+  .text-white\/70 { color: rgba(255,255,255,.7); }
+  .text-white\/75 { color: rgba(255,255,255,.75); }
+  .text-white\/80 { color: rgba(255,255,255,.8); }
+  .text-xs { font-size: .75rem; }
+  .text-sm { font-size: .875rem; }
+  .text-lg { font-size: 1.125rem; }
+  .text-xl { font-size: 1.25rem; }
+  .text-2xl { font-size: 1.5rem; }
+  .text-3xl { font-size: 1.875rem; }
+  .text-4xl { font-size: 2.25rem; }
+  .text-5xl { font-size: 3rem; }
+  .text-center { text-align: center; }
+  .text-right { text-align: right; }
+  .font-bold { font-weight: 700; }
+  .leading-tight { line-height: 1.25; }
+  .leading-7 { line-height: 1.75rem; }
+  .leading-8 { line-height: 2rem; }
+  .tracking-\[0\.3em\] { letter-spacing: .3em; }
+  .tracking-\[0\.4em\] { letter-spacing: .4em; }
+  .tracking-widest { letter-spacing: .1em; }
+  .uppercase { text-transform: uppercase; }
+  .inline-block { display: inline-block; }
+  .opacity-70 { opacity: .7; }
+  .opacity-75 { opacity: .75; }
+  .shadow-lg { box-shadow: 0 12px 28px rgba(38,61,50,.16); }
+  .shadow-xl { box-shadow: 0 18px 38px rgba(38,61,50,.22); }
+  .transition { transition: .2s ease; }
+  .hover\:underline:hover { text-decoration: underline; }
+  .hover\:bg-white:hover { background: white; }
+  .hover\:bg-\[\#d5b47e\]:hover { background: #d5b47e; }
+  .hover\:text-\[\#263d32\]:hover { color: #263d32; }
+  .md\:grid-cols-2 { }
+  @media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .md\:text-7xl { font-size: 4.5rem; }
+    .md\:text-5xl { font-size: 3rem; }
+    .md\:text-4xl { font-size: 2.25rem; }
+    .md\:h-full { height: 100%; }
+    .md\:p-12 { padding: 3rem; }
+    .md\:block { display: block; }
+  }
+</style>

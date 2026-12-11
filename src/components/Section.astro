@@ -1,0 +1,40 @@
+---
+const {
+  eyebrow = '',
+  title,
+  description = '',
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="container-main">
+    <div class="section-heading">
+      {eyebrow && <p class="section-eyebrow">{eyebrow}</p>}
+      <h2>{title}</h2>
+      {description && <p class="section-description">{description}</p>}
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section { padding: 5rem 1.5rem; }
+  .section-heading { max-width: 48rem; margin-bottom: 3rem; }
+  .section-eyebrow {
+    margin: 0 0 .75rem;
+    color: #b58b52;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .3em;
+  }
+  h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.25rem, 5vw, 3rem);
+  }
+  .section-description {
+    margin: 1rem 0 0;
+    opacity: .7;
+    line-height: 2rem;
+  }
+</style>

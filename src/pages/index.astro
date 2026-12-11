@@ -1,16 +1,231 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import { landmarks } from '../data/landmarks.js';
+import { festivals } from '../data/festivals.js';
+
+const featuredLandmarks = landmarks.slice(0, 2);
+const featuredFestival = festivals[0];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Minuluan | Discover Talisay City"
+  description="Discover the heritage, history, landmarks, and cultural celebrations of Talisay City, Negros Occidental."
+>
+
+  <!-- HERO SECTION -->
+  <section class="hero relative flex min-h-[650px] items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1800"
+        alt="Historic architecture representing heritage"
+        class="h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-[#17251e]/75"></div>
+    </div>
+
+    <div class="container-main relative z-10 py-24 text-white">
+      <p class="hero-label mb-6 text-sm font-bold tracking-[0.4em] text-[#d5b47e]">
+        CULTURAL HERITAGE • NEGROS OCCIDENTAL
+      </p>
+
+      <h1 class="hero-title max-w-4xl font-display text-5xl font-bold leading-tight md:text-7xl">
+        Discover the
+        <span class="text-[#d5b47e]">Heritage</span>
+        of Minuluan.
+      </h1>
+
+      <p class="hero-description mt-7 max-w-2xl text-lg leading-8 text-white/80">
+        Explore the history, landmarks, traditions, and cultural celebrations
+        of Talisay City, where the stories of the past continue to live.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a
+          href="/landmarks"
+          class="rounded-full bg-[#b58b52] px-8 py-4 font-bold text-[#252525] transition hover:bg-[#d5b47e]"
+        >
+          Explore Landmarks →
+        </a>
+
+        <a
+          href="/visit"
+          class="rounded-full border border-white/70 px-8 py-4 font-bold transition hover:bg-white hover:text-[#263d32]"
+        >
+          Visitor Guide
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 right-8 hidden text-right text-white/70 md:block">
+      <p class="text-xs tracking-[0.3em]">LOCATION</p>
+      <p class="mt-2 font-display text-xl">Talisay City, Philippines</p>
+    </div>
+  </section>
+
+  <!-- DESTINATION OVERVIEW -->
+  <Section
+    eyebrow="OUR DESTINATION"
+    title="A City Rich in History and Culture"
+    description="Discover the heritage and identity of Talisay City, Negros Occidental."
+  >
+    <div class="grid items-center gap-12 md:grid-cols-2">
+      <div class="reveal">
+        <img
+          src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1000"
+          alt="Historic heritage architecture"
+          class="h-[400px] w-full rounded-2xl object-cover shadow-xl"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="reveal">
+        <p class="leading-8 opacity-75">
+          Talisay City is a historic destination in Negros Occidental.
+          Formerly known as Minuluan, the city carries stories of its
+          communities, traditions, and historical development.
+        </p>
+
+        <p class="mt-5 leading-8 opacity-75">
+          From the famous heritage architecture of The Ruins to the cultural
+          celebrations inspired by local history, Talisay offers visitors
+          opportunities to discover the heritage of Negros.
+        </p>
+
+        <a
+          href="/landmarks"
+          class="mt-8 inline-block border-b-2 border-[#b58b52] pb-2 font-bold text-[#b58b52]"
+        >
+          Discover Our Heritage →
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- FEATURED LANDMARKS -->
+  <section class="bg-[#e9dfce] py-20 dark:bg-[#202b24]">
+    <div class="container-main">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p class="mb-3 text-xs font-bold tracking-[0.3em] text-[#b58b52]">
+            EXPLORE TALISAY
+          </p>
+
+          <h2 class="font-display text-4xl font-bold md:text-5xl">
+            Featured Landmarks
+          </h2>
+
+          <p class="mt-4 opacity-70">
+            Discover places that preserve the stories of our city.
+          </p>
+        </div>
+
+        <a
+          href="/landmarks"
+          class="font-bold text-[#b58b52] hover:underline"
+        >
+          View All Landmarks →
+        </a>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2">
+        {featuredLandmarks.map((place) => (
+          <article class="reveal overflow-hidden rounded-2xl bg-white shadow-lg dark:bg-[#26342c]">
+            <img
+              src={place.image}
+              alt={place.name}
+              class="h-64 w-full object-cover"
+              loading="lazy"
+            />
+
+            <div class="p-7">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#b58b52]">
+                {place.category}
+              </p>
+
+              <h3 class="mt-3 font-display text-2xl font-bold">
+                {place.name}
+              </h3>
+
+              <p class="mt-3 leading-7 opacity-70">
+                {place.description}
+              </p>
+
+              <a
+                href="/landmarks"
+                class="mt-6 inline-block font-bold text-[#b58b52]"
+              >
+                Explore More →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED FESTIVAL -->
+  <Section
+    eyebrow="CULTURAL CELEBRATIONS"
+    title="Celebrate the Spirit of Minuluan"
+    description="Experience the traditions and celebrations that express the cultural identity of Talisay."
+  >
+    {featuredFestival && (
+      <div class="reveal grid overflow-hidden rounded-2xl bg-[#263d32] text-white md:grid-cols-2">
+        <img
+          src={featuredFestival.image}
+          alt={featuredFestival.name}
+          class="h-72 w-full object-cover md:h-full"
+          loading="lazy"
+        />
+
+        <div class="flex flex-col justify-center p-8 md:p-12">
+          <p class="text-xs font-bold tracking-[0.3em] text-[#d5b47e]">
+            FEATURED FESTIVAL
+          </p>
+
+          <h3 class="mt-5 font-display text-3xl font-bold md:text-4xl">
+            {featuredFestival.name}
+          </h3>
+
+          <p class="mt-5 leading-8 text-white/75">
+            {featuredFestival.description}
+          </p>
+
+          <a
+            href="/festivals"
+            class="mt-8 inline-block font-bold text-[#d5b47e]"
+          >
+            Discover Cultural Events →
+          </a>
+        </div>
+      </div>
+    )}
+  </Section>
+
+  <!-- EXPLORE MORE -->
+  <section class="bg-[#263d32] px-6 py-24 text-center text-white">
+    <div class="container-main reveal">
+      <p class="mb-4 text-xs font-bold tracking-[0.3em] text-[#d5b47e]">
+        YOUR JOURNEY STARTS HERE
+      </p>
+
+      <h2 class="font-display text-4xl font-bold md:text-5xl">
+        Experience the Beauty of Minuluan
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-2xl leading-8 text-white/70">
+        Discover historical places, celebrate cultural traditions, and
+        explore the heritage of Talisay City.
+      </p>
+
+      <a
+        href="/visit"
+        class="mt-9 inline-block rounded-full bg-[#b58b52] px-9 py-4 font-bold text-[#252525] transition hover:bg-[#d5b47e]"
+      >
+        Plan Your Visit →
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>
