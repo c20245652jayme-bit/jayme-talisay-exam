@@ -1,0 +1,15 @@
+{
+  "name": "jayme-final-exam",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix jayme run dev",
+    "build": "npm --prefix jayme run build",
+    "preview": "npm --prefix jayme run preview",
+    "dev:guide": "npm --prefix minuluan-heritage-guide run dev",
+    "build:guide": "npm --prefix minuluan-heritage-guide run build"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "resend": "^6.43.2"
+  }
+}
