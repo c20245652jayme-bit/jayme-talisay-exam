@@ -39,6 +39,12 @@ const usable = enabled || Boolean(fallbackEmail);
   </p>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>
+<section class="thank-you-card" data-thank-you hidden>
+  <p class="thank-you-eyebrow">MESSAGE SENT</p>
+  <h2>Thank You</h2>
+  <p>Your message has been submitted successfully.</p>
+  <a href="/contact" data-send-another>Send another message</a>
+</section>
 
 <style>
   .contact-form {
@@ -106,6 +112,39 @@ const usable = enabled || Boolean(fallbackEmail);
   }
   .form-note { max-width: 38rem; }
   .form-status:empty { display: none; }
+  .thank-you-card {
+    max-width: 42rem;
+    padding: 3rem 2rem;
+    border-radius: 1rem;
+    background: var(--sand-light);
+    box-shadow: 0 12px 28px rgba(89, 58, 46, .14);
+    text-align: center;
+  }
+  .thank-you-card[hidden] { display: none; }
+  .thank-you-eyebrow {
+    margin: 0 0 .75rem;
+    color: var(--accent-text);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .25em;
+  }
+  .thank-you-card h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+  }
+  .thank-you-card p:not(.thank-you-eyebrow) {
+    margin: 1rem 0 1.5rem;
+    color: var(--muted-brown);
+  }
+  .thank-you-card a {
+    display: inline-block;
+    border-radius: 9999px;
+    padding: .85rem 1.25rem;
+    background: var(--sunset-coral);
+    color: #3a281f;
+    font-weight: 800;
+  }
 </style>
 
 <script>
@@ -148,7 +187,8 @@ const usable = enabled || Boolean(fallbackEmail);
             throw new Error(payload.error || 'Could not send your message.');
           }
           form.reset();
-          window.location.assign('/thank-you');
+          form.hidden = true;
+          form.nextElementSibling?.removeAttribute('hidden');
         })
         .catch((error: unknown) => {
           if (status) {
@@ -159,6 +199,17 @@ const usable = enabled || Boolean(fallbackEmail);
         .finally(() => {
           if (submit) submit.disabled = false;
         });
+    });
+
+    const sendAnother = form.nextElementSibling?.querySelector<HTMLAnchorElement>(
+        '[data-send-another]',
+    );
+    sendAnother?.addEventListener('click', (event) => {
+        event.preventDefault();
+        const thankYou = form.nextElementSibling as HTMLElement | null;
+        thankYou?.setAttribute('hidden', '');
+        form.hidden = false;
+        form.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
     });
   });
 </script>
