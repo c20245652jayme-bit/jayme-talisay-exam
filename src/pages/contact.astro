@@ -17,6 +17,7 @@ import PageHeader from '../components/PageHeader.astro';
     <div class="container-main">
       <ContactForm
         enabled={Boolean(import.meta.env.RESEND_API_KEY && import.meta.env.CONTACT_TO_EMAIL)}
+        fallbackEmail={import.meta.env.CONTACT_TO_EMAIL || ''}
       />
     </div>
   </section>

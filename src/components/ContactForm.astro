@@ -1,5 +1,6 @@
 ---
-const { enabled = false } = Astro.props;
+const { enabled = false, fallbackEmail = '' } = Astro.props;
+const usable = enabled || Boolean(fallbackEmail);
 ---
 
 <form
@@ -7,30 +8,34 @@ const { enabled = false } = Astro.props;
   data-contact-form
   action="/api/contact"
   method="post"
+  data-delivery-enabled={String(enabled)}
+  data-fallback-email={fallbackEmail}
 >
   <label>
     Your name
-    <input name="name" autocomplete="name" required maxlength="120" disabled={!enabled} />
+    <input name="name" autocomplete="name" required maxlength="120" disabled={!usable} />
   </label>
   <label>
     Email address
-    <input name="email" type="email" autocomplete="email" required maxlength="254" disabled={!enabled} />
+    <input name="email" type="email" autocomplete="email" required maxlength="254" disabled={!usable} />
   </label>
   <label>
     Message
-    <textarea name="message" rows="5" required maxlength="5000" disabled={!enabled}></textarea>
+    <textarea name="message" rows="5" required maxlength="5000" disabled={!usable}></textarea>
   </label>
   <label class="honeypot" aria-hidden="true">
     Leave this field empty
     <input name="website" tabindex="-1" autocomplete="off" />
   </label>
-  <button type="submit" disabled={!enabled}>
-    {enabled ? 'Send message' : 'Email not configured'}
+  <button type="submit" disabled={!usable}>
+    {enabled ? 'Send message' : usable ? 'Open email app' : 'Email not configured'}
   </button>
   <p class="form-note" role="note">
     {enabled
       ? 'Your message is sent through Resend to the site contact address. Replies go to your email.'
-      : 'Email delivery is not configured on the server.'}
+      : usable
+        ? 'Direct delivery is not configured yet. Submitting will open your email app with the message prepared.'
+        : 'Email delivery is not configured on the server.'}
   </p>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>
@@ -114,6 +119,18 @@ const { enabled = false } = Astro.props;
       const website = String(values.get('website') ?? '');
       const status = form.querySelector<HTMLElement>('[role="status"]');
       const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const deliveryEnabled = form.dataset.deliveryEnabled === 'true';
+      const fallbackEmail = form.dataset.fallbackEmail ?? '';
+
+      if (!deliveryEnabled && fallbackEmail) {
+        const subject = encodeURIComponent(`Website message from ${name}`);
+        const body = encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        );
+        window.location.href = `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
+        if (status) status.textContent = 'Your email app should open with the message prepared.';
+        return;
+      }
 
       if (status) {
         status.textContent = 'Sending your message...';
@@ -131,7 +148,7 @@ const { enabled = false } = Astro.props;
             throw new Error(payload.error || 'Could not send your message.');
           }
           form.reset();
-          if (status) status.textContent = 'Your message has been submitted.';
+          window.location.assign('/thank-you');
         })
         .catch((error: unknown) => {
           if (status) {

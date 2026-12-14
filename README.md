@@ -1,5 +1,14 @@
 # Astro Starter Kit: Minimal
 
+## Contact form
+
+The contact form uses Resend when `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are configured.
+Copy `.env.example` to `.env`, set both values, and add the Resend key locally or in your hosting
+provider's environment settings.
+
+When only `CONTACT_TO_EMAIL` is set, the form provides a mail-app fallback instead of showing
+"Email not configured".
+
 ```sh
 npm create astro@latest -- --template minimal
 ```

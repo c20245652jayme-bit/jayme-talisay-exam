@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="Thank You | Minuluan Heritage Guide"
+  description="Thank you for contacting the Minuluan Heritage Guide."
+>
+  <PageHeader
+    eyebrow="MESSAGE SENT"
+    title="Thank You"
+    description="Your message has been submitted successfully."
+  />
+  <section class="thank-you-section">
+    <div class="container-main">
+      <div class="thank-you-card">
+        <p>
+          We appreciate you reaching out. Your message has been sent to the
+          Minuluan Heritage Guide team.
+        </p>
+        <a href="/" class="home-link">Return to homepage</a>
+        <a href="/contact" class="contact-link">Send another message</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thank-you-section {
+    padding: 5rem 1.5rem;
+  }
+  .thank-you-card {
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: 2rem;
+    border-radius: 1rem;
+    background: var(--sand-light);
+    box-shadow: 0 12px 28px rgba(89, 58, 46, .14);
+    text-align: center;
+  }
+  .thank-you-card p {
+    margin: 0 0 1.5rem;
+    color: var(--muted-brown);
+    line-height: 1.8;
+  }
+  .thank-you-card a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    margin: .25rem;
+    border-radius: 9999px;
+    padding: .75rem 1.25rem;
+    font-weight: 800;
+  }
+  .home-link {
+    background: var(--sunset-coral);
+    color: #3a281f;
+  }
+  .contact-link {
+    border: 1px solid var(--muted-brown);
+  }
+</style>
